@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sherif Tamer Mohamed — Front-End Developer</title>
+  <meta name="description" content="Portfolio of Sherif Tamer Mohamed, a Junior Front-End Developer specializing in Angular, TypeScript, JavaScript ES6, and modern responsive web applications." />
+  
+  <!-- Favicon with ST Logo -->
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js for Dynamic 3D Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Theme Initialization (Prevents theme flash on reload) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('sherif_theme');
+        var systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = savedTheme ? savedTheme : (systemPrefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Cursor Follower (Desktop only) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-circle" id="cursorCircle"></div>
+
+  <!-- Dynamic 3D WebGL Background Canvas -->
+  <canvas id="bg3d" class="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Decorative Grid Overlay -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#about" class="brand-logo" aria-label="Sherif Tamer Mohamed">
+        <div class="brand-text-col">
+          <span class="logo-text">SHERIF TAMER</span>
+          <span class="logo-subtext">FRONT-END DEV</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="Open to Front-End Developer opportunities">
+          <span class="status-indicator"></span>
+          <span class="status-text">Available for Hire</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark and light mode" title="Toggle theme (Light / Dark)">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About Section (Primary Opening Section) -->
+    <section class="about-section hero-about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text-col scroll-fade">
+            <div class="hero-badge">
+              <span>SHERIF TAMER MOHAMED — FRONT-END DEVELOPER</span>
+            </div>
+
+            <h1 class="about-hero-title">
+              SHERIF TAMER <br />
+              <span class="text-stroke">FRONT-END</span> DEVELOPER
+            </h1>
+            
+            <p class="about-desc">
+              Motivated and detail-oriented recent graduate seeking an opportunity as a Junior Front-End Developer specializing in Angular. Passionate about building responsive, user-friendly, and dynamic web applications using Angular and modern web technologies.
+            </p>
+            
+            <p class="about-desc">
+              Skilled in HTML, CSS, JavaScript, TypeScript, Angular, and Bootstrap, with a strong commitment to continuous learning, problem-solving, and professional growth.
+            </p>
+
+            <!-- Quick Info Badges -->
+            <div class="info-badges-grid">
+              <div class="info-badge-item">
+                <span class="info-badge-label">LOCATION</span>
+                <span class="info-badge-value">Dakahlia, Talkha, Egypt</span>
+              </div>
+              <div class="info-badge-item">
+                <span class="info-badge-label">PHONE</span>
+                <a href="tel:01021037363" class="info-badge-value link-highlight">01021037363</a>
+              </div>
+              <div class="info-badge-item">
+                <span class="info-badge-label">EMAIL</span>
+                <a href="mailto:sheriftamerelshrbene@gmail.com" class="info-badge-value link-highlight">sheriftamerelshrbene@gmail.com</a>
+              </div>
+              <div class="info-badge-item">
+                <span class="info-badge-label">DEGREE</span>
+                <span class="info-badge-value">MIS – Delta University (2026)</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="assets/Sherif_Tamer_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="downloadCvBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>View / Download C.V</span>
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <span>Contact Sherif</span>
+              </a>
+              <a href="https://linkedin.com/in/sheriftamer43a341415" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/sheriftamerelshrbene-sudo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- About Showcase with Personal Photo & Education/Certifications -->
+          <div class="about-principles-col">
+            <!-- Personal Photo Showcase Card (Fades in on scroll down, fades out on scroll up) -->
+            <div class="about-photo-card scroll-fade">
+              <div class="about-photo-frame">
+                <div class="profile-photo-wrapper">
+                  <img src="assets/sherif-tamer.png" alt="Sherif Tamer Mohamed" class="about-profile-photo" />
+                </div>
+                <div class="photo-overlay">
+                  <span class="photo-caption">SHERIF TAMER MOHAMED</span>
+                  <span class="photo-subcaption">JUNIOR FRONT-END DEVELOPER // ANGULAR</span>
+                </div>
+              </div>
+              <div class="about-photo-footer">
+                <div class="photo-status">
+                  <span class="badge-status-dot"></span>
+                  <span>Ready for Junior Front-End Role</span>
+                </div>
+                <span class="photo-meta">Talkha, Dakahlia</span>
+              </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="principle-card scroll-fade">
+              <div class="principle-number">01</div>
+              <div class="principle-content">
+                <span class="credential-tag">EDUCATION</span>
+                <h4 class="principle-title">Bachelor’s Degree in Management Information Systems (MIS)</h4>
+                <p class="credential-meta">Delta University — Graduation Year: 2026 | Grade: Good (69%)</p>
+                <p class="principle-desc">Comprehensive study of information systems, database management, software engineering principles, and business technology integration.</p>
+              </div>
+            </div>
+
+            <!-- Courses / Diploma Card -->
+            <div class="principle-card scroll-fade">
+              <div class="principle-number">02</div>
+              <div class="principle-content">
+                <span class="credential-tag">PROFESSIONAL DIPLOMA</span>
+                <h4 class="principle-title">FRONT-END Diploma</h4>
+                <p class="credential-meta">Route Academy</p>
+                <p class="principle-desc">Intensive practical training focusing on modern Front-End development, HTML5, CSS3, JavaScript ES6+, TypeScript, Angular Framework, responsive design, and component-based architectures.</p>
+              </div>
+            </div>
+
+            <!-- Languages Card -->
+            <div class="principle-card scroll-fade">
+              <div class="principle-number">03</div>
+              <div class="principle-content">
+                <span class="credential-tag">LANGUAGES</span>
+                <h4 class="principle-title">Language Proficiency</h4>
+                <div class="languages-row">
+                  <div class="lang-item">
+                    <span class="lang-name">Arabic:</span>
+                    <span class="lang-level">Native</span>
+                  </div>
+                  <div class="lang-divider">•</div>
+                  <div class="lang-item">
+                    <span class="lang-name">English:</span>
+                    <span class="lang-level">Good</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Marquee -->
+    <div class="marquee-wrapper" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">SHERIF TAMER MOHAMED</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">ANGULAR FRAMEWORK</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">TYPESCRIPT</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">JAVASCRIPT ES6+</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">RESPONSIVE DESIGN</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">COMPONENT ARCHITECTURE</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">BOOTSTRAP</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">TAILWIND CSS</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">HTML5 &amp; CSS3</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">RESTFUL APIS</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">ROUTE ACADEMY</span>
+        <span class="marquee-star">✦</span>
+        <!-- Duplicate for continuous loop -->
+        <span class="marquee-item">SHERIF TAMER MOHAMED</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">ANGULAR FRAMEWORK</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">TYPESCRIPT</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">JAVASCRIPT ES6+</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">RESPONSIVE DESIGN</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">COMPONENT ARCHITECTURE</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">BOOTSTRAP</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">TAILWIND CSS</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">HTML5 &amp; CSS3</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">RESTFUL APIS</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">ROUTE ACADEMY</span>
+        <span class="marquee-star">✦</span>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header scroll-fade">
+          <span class="section-index">01</span>
+          <h2 class="section-title">SKILLS &amp; EXPERTISE</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Frameworks & Core -->
+          <div class="skill-category-card scroll-fade">
+            <div class="card-header">
+              <span class="card-tag">CORE &amp; FRAMEWORKS</span>
+              <h3 class="category-title">Front-End Development</h3>
+            </div>
+            <p class="category-summary">Building dynamic Single Page Applications (SPAs) with Angular and modern JavaScript standards.</p>
+            <div class="skill-tags">
+              <span class="skill-pill highlight-pill">Angular Framework</span>
+              <span class="skill-pill highlight-pill">TypeScript</span>
+              <span class="skill-pill highlight-pill">JavaScript ES6</span>
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">RESTful APIs</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Styling & Architecture -->
+          <div class="skill-category-card scroll-fade">
+            <div class="card-header">
+              <span class="card-tag">STYLING &amp; ARCHITECTURE</span>
+              <h3 class="category-title">UI &amp; Component Design</h3>
+            </div>
+            <p class="category-summary">Creating responsive, pixel-perfect, and modular user interfaces across all devices and screen sizes.</p>
+            <div class="skill-tags">
+              <span class="skill-pill highlight-pill">Responsive Design</span>
+              <span class="skill-pill highlight-pill">Component Architecture</span>
+              <span class="skill-pill">Bootstrap</span>
+              <span class="skill-pill">TailwindCSS</span>
+              <span class="skill-pill">Reusable Components</span>
+              <span class="skill-pill">Cross-Browser Compatibility</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Tools & Collaboration -->
+          <div class="skill-category-card scroll-fade">
+            <div class="card-header">
+              <span class="card-tag">WORKFLOW &amp; DIPLOMA</span>
+              <h3 class="category-title">Tools &amp; Collaboration</h3>
+            </div>
+            <p class="category-summary">Professional version control, team workflows, and continuous development practices.</p>
+            <div class="skill-tags">
+              <span class="skill-pill highlight-pill">Git &amp; GitHub</span>
+              <span class="skill-pill highlight-pill">Team Collaboration</span>
+              <span class="skill-pill">Route Academy Diploma</span>
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">Continuous Learning</span>
+              <span class="skill-pill">Arabic (Native)</span>
+              <span class="skill-pill">English (Good)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-header scroll-fade">
+          <span class="section-index">02</span>
+          <h2 class="section-title">WORK EXPERIENCE &amp; PATH</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1: Front-End Development Work Experience -->
+          <div class="timeline-item scroll-fade">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date">2024 — PRESENT</div>
+            <div class="timeline-card">
+              <div class="timeline-role-row">
+                <h3 class="timeline-role">Junior Front-End Developer</h3>
+                <span class="timeline-company">@ Angular Projects &amp; Web Applications</span>
+              </div>
+              <p class="timeline-desc">
+                Developed responsive and user-friendly web applications using Angular and modern Front-End technologies. Built reusable components and implemented dynamic features using TypeScript.
+              </p>
+              <ul class="experience-bullets">
+                <li>Integrated RESTful APIs to retrieve and display data dynamically.</li>
+                <li>Applied responsive design principles to ensure compatibility across different devices and screen sizes.</li>
+                <li>Used Git and GitHub for version control and project management.</li>
+                <li>Worked with HTML, CSS, JavaScript, TypeScript, Angular, and Bootstrap.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Angular</span>
+                <span>TypeScript</span>
+                <span>JavaScript ES6</span>
+                <span>Bootstrap</span>
+                <span>RESTful APIs</span>
+                <span>Git &amp; GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Route Academy Diploma -->
+          <div class="timeline-item scroll-fade">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date">2023 — 2024</div>
+            <div class="timeline-card">
+              <div class="timeline-role-row">
+                <h3 class="timeline-role">FRONT-END Diploma Graduate</h3>
+                <span class="timeline-company">@ Route Academy</span>
+              </div>
+              <p class="timeline-desc">
+                Completed comprehensive professional training in modern front-end web development. Mastered Angular framework architecture, TypeScript, ES6+ standards, asynchronous JavaScript, and responsive styling frameworks.
+              </p>
+              <div class="timeline-tags">
+                <span>Route Academy</span>
+                <span>Angular Framework</span>
+                <span>TypeScript</span>
+                <span>Bootstrap</span>
+                <span>TailwindCSS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Delta University MIS -->
+          <div class="timeline-item scroll-fade">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date">2022 — 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-role-row">
+                <h3 class="timeline-role">Bachelor’s Degree in Management Information Systems (MIS)</h3>
+                <span class="timeline-company">@ Delta University</span>
+              </div>
+              <p class="timeline-desc">
+                Graduation Year: 2026 | Grade: Good (69%). Studied systems analysis, relational database design, software engineering lifecycle, and technological business solutions.
+              </p>
+              <div class="timeline-tags">
+                <span>MIS</span>
+                <span>Delta University</span>
+                <span>Software Engineering</span>
+                <span>Database Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header scroll-fade">
+          <span class="section-index">03</span>
+          <h2 class="section-title">GET IN TOUCH</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info scroll-fade">
+            <h3 class="contact-headline">Let's discuss opportunities &amp; collaborations.</h3>
+            <p class="contact-desc">
+              I am actively seeking an opportunity as a Junior Front-End Developer specializing in Angular. Feel free to reach out directly via phone, email, or LinkedIn.
+            </p>
+
+            <!-- Direct Contact Info Cards -->
+            <div class="contact-detail-cards">
+              <!-- Email -->
+              <div class="contact-card-box">
+                <span class="box-label">DIRECT EMAIL</span>
+                <div class="copy-email-group">
+                  <span class="email-address" id="emailText">sheriftamerelshrbene@gmail.com</span>
+                  <button class="copy-btn" id="copyEmailBtn" title="Copy email address" aria-label="Copy email address">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span id="copyBtnText">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="contact-card-box">
+                <span class="box-label">PHONE NUMBER</span>
+                <div class="copy-email-group">
+                  <a href="tel:01021037363" class="email-address link-highlight" id="phoneText">01021037363</a>
+                  <button class="copy-btn" id="copyPhoneBtn" title="Copy phone number" aria-label="Copy phone number">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span id="copyPhoneBtnText">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-card-box">
+                <span class="box-label">LOCATION</span>
+                <div class="contact-location-text">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Dakahlia, Talkha — Egypt</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://linkedin.com/in/sheriftamer43a341415" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <span>LinkedIn Profile</span>
+              </a>
+              <a href="https://github.com/sheriftamerelshrbene-sudo" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-container scroll-fade">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="userName" class="form-label">YOUR NAME</label>
+                <input type="text" id="userName" name="name" class="form-input" placeholder="e.g. Hiring Manager" required />
+                <span class="form-error" id="nameError">Please enter your name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="userEmail" class="form-label">YOUR EMAIL</label>
+                <input type="email" id="userEmail" name="email" class="form-input" placeholder="e.g. recruiter@company.com" required />
+                <span class="form-error" id="emailError">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="userMessage" class="form-label">MESSAGE</label>
+                <textarea id="userMessage" name="message" class="form-textarea" rows="5" placeholder="Let's connect regarding a Front-End Developer role..." required></textarea>
+                <span class="form-error" id="messageError">Please enter your message.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                <span>Send Message</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <div class="footer-brand-wrap">
+          <span class="footer-brand">SHERIF TAMER MOHAMED</span>
+          <span class="footer-copy">&copy; <span id="currentYear"></span> All rights reserved. Junior Front-End Developer.</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="#about" class="back-to-top-btn" aria-label="Back to top">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast" role="alert" aria-live="assertive">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toastMessage">Email copied to clipboard!</span>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
